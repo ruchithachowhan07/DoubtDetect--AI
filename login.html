@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | DOUBTDETECT AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0b1020, #25134b);
+            color: white;
+            padding: 20px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 420px;
+            background: #171f35;
+            padding: 35px;
+            border-radius: 16px;
+            border: 1px solid #374163;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #a78bfa;
+            margin-bottom: 10px;
+            font-size: 27px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aab1c5;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #394563;
+            background: #0b1020;
+            color: white;
+            outline: none;
+            font-size: 15px;
+        }
+
+        input:focus, select:focus {
+            border-color: #a78bfa;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #7c3aed;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        button:hover {
+            background: #6d28d9;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 22px;
+            color: #aab1c5;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .links a {
+            color: #a78bfa;
+            text-decoration: none;
+        }
+
+        .home-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #a78bfa;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 15px;
+            color: #fca5a5;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <h1>DOUBTDETECT AI</h1>
+
+        <p class="subtitle">
+            Welcome Back! Login to Continue
+        </p>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+
+            <label for="email">Email Address</label>
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Enter your email"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+            >
+
+            <label for="role">Select Your Role</label>
+
+            <select id="role" required>
+                <option value="">Select Role</option>
+                <option value="student">Student</option>
+                <option value="teacher">Teacher</option>
+            </select>
+
+            <button type="submit">
+                Login
+            </button>
+
+            <p id="message"></p>
+
+        </form>
+
+        <div class="links">
+            Don't have an account?
+            <a href="register.html">Register Here</a>
+        </div>
+
+        <a href="index.html" class="home-link">
+            ← Back to Home
+        </a>
+
+    </div>
+
+    <script>
+        function handleLogin(event) {
+
+            event.preventDefault();
+
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const role = document.getElementById("role").value;
+
+            const message = document.getElementById("message");
+
+            if (!email || !password || !role) {
+                message.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            message.textContent = "Login successful! Redirecting...";
+
+            if (role === "student") {
+
+                window.location.href = "student.html";
+
+            } else if (role === "teacher") {
+
+                window.location.href = "teacher.html";
+
+            }
+
+        }
+    </script>
+
+</body>
+</html>
