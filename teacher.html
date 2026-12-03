@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | DOUBTDETECT AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1020;
+            color: white;
+            padding: 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: #a78bfa;
+            font-size: 26px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            background: #7c3aed;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+        .welcome {
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 27px;
+            margin-bottom: 8px;
+        }
+
+        .welcome p {
+            color: #aab1c5;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #171f35;
+            padding: 22px;
+            border-radius: 14px;
+            border: 1px solid #29334e;
+        }
+
+        .card h3 {
+            color: #aab1c5;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            color: #a78bfa;
+        }
+
+        .section {
+            background: #171f35;
+            border: 1px solid #29334e;
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+            font-size: 21px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #29334e;
+        }
+
+        th {
+            color: #a78bfa;
+        }
+
+        td {
+            color: #d4d8e5;
+        }
+
+        .status {
+            color: #fbbf24;
+            font-weight: bold;
+        }
+
+        .progress {
+            background: #303b55;
+            height: 9px;
+            border-radius: 10px;
+            overflow: hidden;
+            width: 120px;
+        }
+
+        .progress div {
+            height: 100%;
+            background: #8b5cf6;
+            border-radius: 10px;
+        }
+
+        .concepts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .concept {
+            background: #222d48;
+            padding: 18px;
+            border-radius: 10px;
+        }
+
+        .concept h3 {
+            color: #fca5a5;
+            margin-bottom: 10px;
+        }
+
+        .concept p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        .report-btn {
+            background: #7c3aed;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .report-btn:hover {
+            background: #6d28d9;
+        }
+
+        .report-message {
+            color: #86efac;
+            margin-top: 12px;
+        }
+
+        @media(max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 9px 5px;
+            }
+
+            .progress {
+                width: 65px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>DOUBTDETECT AI</h1>
+        <a href="index.html">Logout</a>
+    </header>
+
+    <div class="welcome">
+        <h2>Welcome, Teacher! 👩‍🏫</h2>
+        <p>Monitor student performance and identify learning gaps.</p>
+    </div>
+
+    <!-- Statistics -->
+    <div class="stats">
+
+        <div class="card">
+            <h3>Total Students</h3>
+            <h2>120</h2>
+        </div>
+
+        <div class="card">
+            <h3>Quizzes Completed</h3>
+            <h2>348</h2>
+        </div>
+
+        <div class="card">
+            <h3>Average Class Score</h3>
+            <h2>76%</h2>
+        </div>
+
+        <div class="card">
+            <h3>Weak Concepts Found</h3>
+            <h2>18</h2>
+        </div>
+
+    </div>
+
+    <!-- Student Performance -->
+    <div class="section">
+        <h2>📊 Student Performance</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Score</th>
+                    <th>Progress</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>Rahul</td>
+                    <td>Mathematics</td>
+                    <td>85%</td>
+                    <td>
+                        <div class="progress">
+                            <div style="width:85%"></div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Priya</td>
+                    <td>Science</td>
+                    <td>55%</td>
+                    <td>
+                        <div class="progress">
+                            <div style="width:55%"></div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Arjun</td>
+                    <td>Computer Science</td>
+                    <td>92%</td>
+                    <td>
+                        <div class="progress">
+                            <div style="width:92%"></div>
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Ananya</td>
+                    <td>English</td>
+                    <td>68%</td>
+                    <td>
+                        <div class="progress">
+                            <div style="width:68%"></div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Weak Concepts -->
+    <div class="section">
+        <h2>⚠️ Common Weak Concepts</h2>
+
+        <div class="concepts">
+
+            <div class="concept">
+                <h3>Mathematics</h3>
+                <p>Linear Equations</p>
+                <p>Students struggling: 24</p>
+            </div>
+
+            <div class="concept">
+                <h3>Science</h3>
+                <p>Photosynthesis</p>
+                <p>Students struggling: 18</p>
+            </div>
+
+            <div class="concept">
+                <h3>Computer Science</h3>
+                <p>Programming Basics</p>
+                <p>Students struggling: 15</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Teacher Recommendations -->
+    <div class="section">
+        <h2>💡 Teaching Recommendations</h2>
+
+        <p>• Conduct an extra session on Linear Equations.</p>
+        <br>
+        <p>• Provide additional practice on Photosynthesis.</p>
+        <br>
+        <p>• Give beginner-level programming exercises.</p>
+
+        <button class="report-btn" onclick="generateReport()">
+            Generate Class Report
+        </button>
+
+        <p class="report-message" id="reportMessage"></p>
+    </div>
+
+    <script>
+        function generateReport() {
+            document.getElementById("reportMessage").textContent =
+                "Class report generated successfully! (Demo data)";
+        }
+    </script>
+
+</body>
+</html>
