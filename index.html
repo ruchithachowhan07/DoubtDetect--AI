@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOUBTDETECT AI — Smart Learning &amp; Concept Gap Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand" onclick="navigateTo('dashboard')">
+      <div class="brand-logo">DD</div>
+      <div>
+        <div class="brand-title">DOUBTDETECT AI</div>
+        <div class="brand-sub">Team TriByte • CodeRush Hackathon</div>
+      </div>
+    </div>
+
+    <nav class="nav-links" id="mainNav">
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="register">Student Registration</button>
+      <button class="nav-btn" data-view="subjects">Subjects &amp; Add Content</button>
+      <button class="nav-btn" data-view="quiz">Conduct Quiz</button>
+      <button class="nav-btn" data-view="reports">Learning-Gap Report</button>
+    </nav>
+
+    <div class="user-pill" id="userStatusPill" onclick="navigateTo('register')" title="Manage Student Profile">
+      <span class="status-dot"></span>
+      <span id="userStatusText">Guest Student (Register)</span>
+    </div>
+  </header>
+
+  <!-- Quiz Active Lock Banner -->
+  <div id="quizLockBanner" class="quiz-lock-banner hidden">
+    <span>🔒 <strong>Quiz Proctoring Active:</strong> AI Chatbot is disabled. Opening any new tab, switching tabs, or leaving this window will <strong>automatically submit</strong> your quiz!</span>
+    <span id="quizTimerDisplay" class="quiz-timer">00:00</span>
+  </div>
+
+  <main class="container">
+    <!-- ==================== 1. DASHBOARD VIEW ==================== -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="badge">AI for Education &amp; Smart Learning</span>
+          <h1>Detect Concept Gaps, Not Just Marks.</h1>
+          <p>
+            DOUBTDETECT AI analyzes quiz responses generated directly from your added study content,
+            flags concept-level misunderstandings, and delivers targeted explanations &amp; practice
+            across <strong>Mathematics</strong>, <strong>C Programming</strong>, and <strong>Computer Science</strong>.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" onclick="navigateTo('subjects')">+ Add the Content</button>
+            <button class="btn btn-secondary" onclick="navigateTo('quiz')">Start Dynamic Quiz</button>
+            <button class="btn btn-outline" onclick="navigateTo('register')">Student Registration</button>
+          </div>
+        </div>
+        <div class="hero-workflow">
+          <h3>System Workflow</h3>
+          <div class="workflow-steps">
+            <div class="wf-step"><span>1</span> Add Subject Content</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step"><span>2</span> Generate N Questions</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step"><span>3</span> Response Analysis</div>
+            <div class="wf-arrow">→</div>
+            <div class="wf-step"><span>4</span> Learning-Gap Report</div>
+          </div>
+          <div class="team-box">
+            <strong>Team TriByte:</strong> Aishwarya Gavas • Prerana S. • Ruchita Chowhan
+          </div>
+        </div>
+      </div>
+
+      <!-- Strictly 3 Subjects Overview -->
+      <div class="section-header">
+        <h2>Core Subjects (Strictly 3 Subjects)</h2>
+        <p>Add study material to any subject below to dynamically generate N quiz questions.</p>
+      </div>
+      <div class="grid-3" id="dashboardSubjectsGrid"></div>
+
+      <!-- Quick Stats & Teacher/Student Snapshot -->
+      <div class="grid-4 stats-row" id="dashboardStats">
+        <div class="stat-card">
+          <div class="stat-label">Registered Students</div>
+          <div class="stat-value" id="statStudents">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Content Modules Added</div>
+          <div class="stat-value" id="statContents">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Quizzes Attempted</div>
+          <div class="stat-value" id="statQuizzes">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Concept Gaps Detected</div>
+          <div class="stat-value" id="statGaps">0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. STUDENT REGISTRATION VIEW ==================== -->
+    <section id="view-register" class="view">
+      <div class="section-header">
+        <h2>Student Registration &amp; Profile</h2>
+        <p>Register a student account to track quiz responses, concept gaps, and learning progress.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Register New Student</h3>
+          <form id="studentRegForm" class="form-stack">
+            <div class="form-group">
+              <label for="regName">Full Name *</label>
+              <input type="text" id="regName" placeholder="e.g., Aishwarya Gavas" required />
+            </div>
+            <div class="grid-2-tight">
+              <div class="form-group">
+                <label for="regRoll">Roll Number / Student ID *</label>
+                <input type="text" id="regRoll" placeholder="e.g., CS2026-042" required />
+              </div>
+              <div class="form-group">
+                <label for="regSemester">Semester / Class *</label>
+                <select id="regSemester" required>
+                  <option value="">Select Semester</option>
+                  <option value="Semester 1">Semester 1</option>
+                  <option value="Semester 2">Semester 2</option>
+                  <option value="Semester 3">Semester 3</option>
+                  <option value="Semester 4">Semester 4</option>
+                  <option value="Semester 5">Semester 5</option>
+                  <option value="Semester 6">Semester 6</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="regEmail">Email Address *</label>
+              <input type="email" id="regEmail" placeholder="student@college.edu" required />
+            </div>
+            <div class="form-group">
+              <label for="regPassword">Password *</label>
+              <input type="password" id="regPassword" placeholder="Minimum 6 characters" minlength="6" required />
+            </div>
+            <div class="form-group">
+              <label>Enrolled Subjects (Select from the 3 available subjects) *</label>
+              <div class="checkbox-row">
+                <label class="check-pill"><input type="checkbox" name="regSubjects" value="Mathematics" checked /> Mathematics</label>
+                <label class="check-pill"><input type="checkbox" name="regSubjects" value="C Programming" checked /> C Programming</label>
+                <label class="check-pill"><input type="checkbox" name="regSubjects" value="Computer Science" checked /> Computer Science</label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Register &amp; Activate Student</button>
+          </form>
+          <div id="regFeedback" class="feedback-msg hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head-row">
+            <h3>Registered Students Directory</h3>
+            <span class="badge-muted" id="studentCountBadge">0 Registered</span>
+          </div>
+          <p class="muted-text">Click "Activate" to switch the active student before attempting a quiz.</p>
+          <div id="registeredStudentsList" class="student-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. SUBJECTS & ADD CONTENT VIEW ==================== -->
+    <section id="view-subjects" class="view">
+      <div class="section-header">
+        <h2>Subjects &amp; Add the Content</h2>
+        <p>
+          Strictly 3 subjects: <strong>Mathematics</strong>, <strong>C Programming</strong>, and <strong>Computer Science</strong>.
+          Add notes, definitions, formulas, or code concepts to any subject—all quiz questions are generated dynamically from your added content!
+        </p>
+      </div>
+
+      <!-- Subject Selector Tabs -->
+      <div class="subject-tabs" id="subjectTabs">
+        <button class="sub-tab active" data-subject="Mathematics">📐 Mathematics</button>
+        <button class="sub-tab" data-subject="C Programming">💻 C Programming</button>
+        <button class="sub-tab" data-subject="Computer Science">🧠 Computer Science</button>
+      </div>
+
+      <div class="grid-2">
+        <!-- Add the Content Form -->
+        <div class="card">
+          <div class="card-head-row">
+            <h3>Add the Content — <span id="activeSubjectLabel">Mathematics</span></h3>
+            <span class="badge">Dynamic Source</span>
+          </div>
+          <form id="addContentForm" class="form-stack">
+            <div class="form-group">
+              <label for="contentSubjectSelect">Subject</label>
+              <select id="contentSubjectSelect" required>
+                <option value="Mathematics">Mathematics</option>
+                <option value="C Programming">C Programming</option>
+                <option value="Computer Science">Computer Science</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="contentTopic">Topic / Concept Title *</label>
+              <input type="text" id="contentTopic" placeholder="e.g., Derivatives &amp; Chain Rule / Pointers in C / Operating Systems" required />
+            </div>
+            <div class="form-group">
+              <label for="contentBody">Study Content (Notes, Definitions, Rules, Formulas, Explanations) *</label>
+              <textarea id="contentBody" rows="8" placeholder="Paste or type detailed study content here. Tip: Write clear sentences like 'A pointer is a variable that stores the memory address of another variable.' Each sentence, definition, and rule will be used to generate N unique quiz questions!" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="contentFileInput">Or Upload a Text / Markdown File (.txt, .md)</label>
+              <input type="file" id="contentFileInput" accept=".txt,.md,.csv" />
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">+ Save Content to Subject</button>
+              <button type="button" class="btn btn-outline" onclick="navigateTo('quiz')">Go to Quiz →</button>
+            </div>
+          </form>
+          <div id="contentFeedback" class="feedback-msg hidden"></div>
+        </div>
+
+        <!-- Added Content List for Active Subject -->
+        <div class="card">
+          <div class="card-head-row">
+            <h3>Added Content for <span id="listSubjectLabel">Mathematics</span></h3>
+            <span class="badge-muted" id="subjectContentCount">0 Topics</span>
+          </div>
+          <p class="muted-text">
+            Zero hardcoded questions exist. Add content on the left, then conduct a quiz with any number of questions (N).
+          </p>
+          <div id="subjectContentList" class="content-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CONDUCT QUIZ VIEW ==================== -->
+    <section id="view-quiz" class="view">
+      <div class="section-header">
+        <h2>Conduct Dynamic Content-Based Quiz</h2>
+        <p>Generate <strong>N</strong> varied questions directly from your added content. Note: The AI Chatbot is automatically disabled during a quiz attempt.</p>
+      </div>
+
+      <!-- Quiz Setup Panel -->
+      <div id="quizSetupPanel" class="card">
+        <h3>Configure Quiz</h3>
+        <div class="grid-3-form">
+          <div class="form-group">
+            <label for="quizSubject">Select Subject</label>
+            <select id="quizSubject">
+              <option value="Mathematics">Mathematics</option>
+              <option value="C Programming">C Programming</option>
+              <option value="Computer Science">Computer Science</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quizTopicFilter">Content Scope</label>
+            <select id="quizTopicFilter">
+              <option value="ALL">All Added Content in Subject</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="quizQuestionCount">Number of Questions (N)</label>
+            <input type="number" id="quizQuestionCount" min="1" max="100" value="5" />
+          </div>
+        </div>
+
+        <div id="quizSourceSummary" class="source-summary"></div>
+
+        <div class="proctor-notice">
+          🛡️ <strong>Anti-Cheat Protection Enabled:</strong> During the quiz, the AI Chatbot, copy/paste, and right-click are disabled.
+          If you open a new tab, switch tabs, or leave this window, your quiz will be <strong>submitted automatically</strong>.
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="startQuizBtn" onclick="startDynamicQuiz()">Start Protected Quiz</button>
+          <button class="btn btn-outline" onclick="openAddContentForQuizSubject()">+ Add the Content to This Subject</button>
+        </div>
+        <div id="quizSetupWarning" class="feedback-msg hidden"></div>
+      </div>
+
+      <!-- Active Quiz Panel -->
+      <div id="quizActivePanel" class="card quiz-protected hidden">
+        <div class="quiz-header-bar">
+          <div>
+            <span class="badge" id="activeQuizSubjectBadge">Subject</span>
+            <span class="badge-muted" id="activeQuizProgressText">Question 1 of 5</span>
+          </div>
+          <div class="quiz-controls-right">
+            <span class="chatbot-locked-pill">🛡️ Protected • Chatbot Disabled</span>
+            <button class="btn btn-danger-outline btn-sm" onclick="abortQuiz()">Exit Quiz</button>
+          </div>
+        </div>
+
+        <div id="quizExitConfirm" class="proctor-notice hidden" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <span>Exit the quiz now? Your current attempt will be discarded and the AI Chatbot will re-enable.</span>
+          <div class="btn-row">
+            <button class="btn btn-danger-outline btn-sm" onclick="confirmAbortQuiz()">Yes, Exit Quiz</button>
+            <button class="btn btn-outline btn-sm" onclick="cancelAbortQuiz()">Continue Quiz</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="quizProgressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-box">
+          <div class="question-meta" id="questionMetaTag">Topic • Question Type</div>
+          <h3 id="questionText">Question will appear here...</h3>
+          <div id="questionOptions" class="options-grid"></div>
+        </div>
+
+        <div class="quiz-footer-bar">
+          <button class="btn btn-outline" id="prevQuestionBtn" onclick="prevQuestion()">← Previous</button>
+          <div class="question-dots" id="questionDots"></div>
+          <button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()">Next →</button>
+          <button class="btn btn-success hidden" id="submitQuizBtn" onclick="submitQuiz()">Submit &amp; Analyze Gaps</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. LEARNING-GAP REPORT & ANALYTICS VIEW ==================== -->
+    <section id="view-reports" class="view">
+      <div class="section-header">
+        <h2>Response Analysis &amp; Learning-Gap Report</h2>
+        <p>Concept-level misunderstanding detection, AI explanations from your content, and targeted practice recommendations.</p>
+      </div>
+
+      <div id="latestReportContainer"></div>
+
+      <div class="card" style="margin-top: 20px;">
+        <div class="card-head-row">
+          <h3>Teacher &amp; Student Progress History</h3>
+          <button class="btn btn-outline btn-sm" onclick="clearQuizHistory()">Clear History</button>
+        </div>
+        <div id="quizHistoryTable"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== AI CHATBOT WIDGET ==================== -->
+  <div id="chatbotContainer" class="chatbot-wrapper">
+    <button id="chatbotToggleBtn" class="chatbot-fab" onclick="toggleChatbot()" title="Ask DoubtDetect AI Tutor">
+      <span id="chatbotFabIcon">🤖</span>
+      <span id="chatbotFabLabel">DoubtDetect AI</span>
+    </button>
+
+    <div id="chatbotPanel" class="chatbot-panel hidden">
+      <div class="chatbot-header">
+        <div>
+          <div class="chatbot-title">DoubtDetect AI Tutor</div>
+          <div class="chatbot-subtitle" id="chatbotSubtitle">Answers doubts from your 3 subjects &amp; added content</div>
+        </div>
+        <button class="icon-btn" onclick="toggleChatbot()" title="Close">✕</button>
+      </div>
+
+      <div id="chatbotLockedOverlay" class="chatbot-locked-overlay hidden">
+        <div class="lock-icon">🔒</div>
+        <h4>AI Chatbot Disabled During Quiz</h4>
+        <p>To ensure fair assessment, DoubtDetect AI Tutor is locked while you are attempting a quiz. Submit or exit the quiz to re-enable it.</p>
+      </div>
+
+      <div id="chatbotMessages" class="chatbot-messages">
+        <div class="chat-msg bot">
+          Hi! I'm <strong>DoubtDetect AI</strong>. Ask me any doubt from <strong>Mathematics</strong>, <strong>C Programming</strong>, or <strong>Computer Science</strong>, or ask me to explain concepts from the content you added!
+        </div>
+      </div>
+
+      <form id="chatbotForm" class="chatbot-input-row">
+        <input type="text" id="chatbotInput" placeholder="Ask a doubt (e.g., Explain pointers in C)..." autocomplete="off" />
+        <button type="submit" id="chatbotSendBtn" class="btn btn-primary btn-sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Optional AI Key Modal / Footer -->
+  <footer class="footer">
+    <div>
+      <strong>DOUBTDETECT AI</strong> — CodeRush Hackathon • Team TriByte (Aishwarya Gavas, Prerana S., Ruchita Chowhan)
+    </div>
+    <div>
+      Subjects: Mathematics • C Programming • Computer Science |
+      <a href="#" onclick="openSourceModal(event)">Add Content Quick-Jump</a>
+    </div>
+  </footer>
+
+  <script src="questionEngine.js"></script>
+  <script src="chatbot.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
